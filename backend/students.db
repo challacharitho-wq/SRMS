@@ -1,0 +1,147 @@
+import sqlite3
+import os
+
+def init_database(db_path='students.db'):
+    """
+    Initialize the students database with the required table structure.
+    Also adds some sample data for testing.
+    """
+    
+    # Remove existing database if it exists (optional)
+    if os.path.exists(db_path):
+        print(f"Database '{db_path}' already exists.")
+        response = input("Do you want to recreate it? (y/n): ")
+        if response.lower() == 'y':
+            os.remove(db_path)
+            print("Existing database removed.")
+        else:
+            print("Keeping existing database.")
+            return
+    
+    # Create new database connection
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    
+    print(f"Creating database: {db_path}")
+    
+    # Create students table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS students (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            age INTEGER,
+            grade TEXT,
+            email TEXT,
+            phone TEXT,
+            address TEXT
+        )
+    ''')
+    
+    print("✓ Students table created successfully!")
+    
+    # Add sample data (optional)
+    add_sample = input("\nDo you want to add sample student data? (y/n): ")
+    
+    if add_sample.lower() == 'y':
+        sample_students = [
+            ('STU001', 'Rajesh Kumar', 18, '12-A', 'rajesh@email.com', '+91 9876543210', 'Mumbai, Maharashtra'),
+            ('STU002', 'Priya Sharma', 17, '11-B', 'priya@email.com', '+91 9876543211', 'Delhi, NCR'),
+            ('STU003', 'Amit Patel', 19, '12-B', 'amit@email.com', '+91 9876543212', 'Ahmedabad, Gujarat'),
+            ('STU004', 'Sneha Reddy', 16, '10-A', 'sneha@email.com', '+91 9876543213', 'Hyderabad, Telangana'),
+            ('STU005', 'Vikram Singh', 18, '12-C', 'vikram@email.com', '+91 9876543214', 'Jaipur, Rajasthan')
+        ]
+        
+        cursor.executemany('''
+            INSERT INTO students (id, name, age, grade, email, phone, address)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ''', sample_students)
+        
+        print(f"✓ Added {len(sample_students)} sample students!")
+    
+    # Commit changes and close
+    conn.commit()
+    
+    # Display table info
+    cursor.execute("SELECT COUNT(*) FROM students")
+    count = cursor.fetchone()[0]
+    
+    print(f"\n{'='*50}")
+    print(f"Database initialized successfully!")
+    print(f"Total students: {count}")
+    print(f"Database location: {os.path.abspath(db_path)}")
+    print(f"{'='*50}")
+    
+    conn.close()
+
+def view_students(db_path='students.db'):
+    """View all students in the database"""
+    
+    if not os.path.exists(db_path):
+        print(f"Database '{db_path}' does not exist!")
+        return
+    
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    
+    cursor.execute("SELECT * FROM students ORDER BY name")
+    students = cursor.fetchall()
+    
+    if not students:
+        print("No students found in database.")
+    else:
+        print(f"\n{'='*80}")
+        print(f"{'ID':<10} {'Name':<20} {'Age':<5} {'Grade':<8} {'Email':<25}")
+        print(f"{'='*80}")
+        
+        for student in students:
+            print(f"{student[0]:<10} {student[1]:<20} {student[2] or '-':<5} {student[3] or '-':<8} {student[4] or '-':<25}")
+        
+        print(f"{'='*80}")
+        print(f"Total: {len(students)} students")
+    
+    conn.close()
+
+def clear_database(db_path='students.db'):
+    """Clear all data from the database"""
+    
+    if not os.path.exists(db_path):
+        print(f"Database '{db_path}' does not exist!")
+        return
+    
+    response = input("Are you sure you want to delete all students? (yes/no): ")
+    if response.lower() == 'yes':
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+        
+        cursor.execute("DELETE FROM students")
+        conn.commit()
+        
+        print("✓ All students deleted from database!")
+        conn.close()
+    else:
+        print("Operation cancelled.")
+
+if __name__ == '__main__':
+    print("="*50)
+    print("Student Record Management System")
+    print("Database Initialization Tool")
+    print("="*50)
+    
+    print("\nOptions:")
+    print("1. Initialize/Create Database")
+    print("2. View Students")
+    print("3. Clear Database")
+    print("4. Exit")
+    
+    choice = input("\nEnter your choice (1-4): ")
+    
+    if choice == '1':
+        init_database()
+    elif choice == '2':
+        view_students()
+    elif choice == '3':
+        clear_database()
+    elif choice == '4':
+        print("Goodbye!")
+    else:
+        print("Invalid choice!")

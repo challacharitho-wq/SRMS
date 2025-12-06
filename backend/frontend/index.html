@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Student Record Management System</h1>
+            <p>Efficiently manage and organize student information</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Left Panel - Student Form -->
+            <div class="card">
+                <h2 id="formTitle">Add New Student</h2>
+                <p class="subtitle" id="formSubtitle">Enter student details to add to the system</p>
+
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" placeholder="e.g., STU001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentAge">Age</label>
+                            <input type="number" id="studentAge" placeholder="Age" min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentGrade">Grade/Class</label>
+                            <input type="text" id="studentGrade" placeholder="e.g., 10-A">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email</label>
+                        <input type="email" id="studentEmail" placeholder="student@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentPhone">Phone Number</label>
+                        <input type="tel" id="studentPhone" placeholder="+91 XXXXXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentAddress">Address</label>
+                        <textarea id="studentAddress" placeholder="Enter address" rows="2"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="submitBtn" onclick="handleSubmit()">
+                            Add Student
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetForm()">
+                            Clear Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Student Records -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Student Records</h2>
+                    <div class="badge" id="studentCount">0 Total</div>
+                </div>
+                <p class="subtitle">View and manage all student records</p>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, or grade..." onkeyup="handleSearch()">
+                </div>
+
+                <!-- Student List -->
+                <div class="student-list" id="studentList">
+                    <div class="empty-state">
+                        <i data-lucide="user-plus" class="empty-icon"></i>
+                        <p>No students found</p>
+                        <p class="empty-subtitle">Add your first student to get started</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database View -->
+        <div class="card database-card">
+            <button class="database-header" onclick="toggleDatabase()">
+                <div>
+                    <h2>Complete Database</h2>
+                    <p class="subtitle">View all students in table format</p>
+                </div>
+                <i data-lucide="chevron-down" id="dbChevron"></i>
+            </button>
+            
+            <div class="database-content" id="databaseContent" style="display: none;">
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Grade</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="7" class="empty-table">No students in database</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
